@@ -1,0 +1,22 @@
+<section class="panel form-panel">
+  <div class="section-header">
+    <p class="eyebrow">Create resource</p>
+    <h2>New task</h2>
+    <p class="muted">This form sends a POST request to the backend.</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="task-form">
+    <label>
+      <span>Title</span>
+      <input formControlName="title" placeholder="Learn REST" />
+      <small *ngIf="form.controls.title.touched && form.controls.title.hasError('required')">Title is required.</small>
+    </label>
+
+    <label>
+      <span>Description</span>
+      <textarea formControlName="description" rows="5" placeholder="Understand request, response, resource and backend"></textarea>
+    </label>
+
+    <button type="submit">Create task</button>
+  </form>
+</section>

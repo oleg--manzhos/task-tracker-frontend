@@ -1,0 +1,37 @@
+<main class="page-shell">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Task Management Application</p>
+      <h2>From Click to Database</h2>
+      <p class="hero-text">
+        A small visual demo showing how frontend actions become HTTP requests,
+        backend operations and database records.
+      </p>
+    </div>
+
+    <div class="flow-card">
+      <div class="flow-node">Browser</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node accent">Backend</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">Database</div>
+    </div>
+  </section>
+
+  <section class="request-strip">
+    <span>Last API call</span>
+    <strong>{{ lastRequest }}</strong>
+  </section>
+
+  <div *ngIf="errorMessage" class="error-box">{{ errorMessage }}</div>
+
+  <section class="layout-grid">
+    <app-task-form (createTask)="createTask($event)"></app-task-form>
+    <app-task-list
+      [tasks]="tasks"
+      [loading]="loading"
+      (statusChange)="changeStatus($event)"
+      (deleteTask)="deleteTask($event)">
+    </app-task-list>
+  </section>
+</main>
